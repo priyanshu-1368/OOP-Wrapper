@@ -142,7 +142,7 @@ def main():
             salary = get_valid_float("Enter Salary: ")
             emp = Employee(name, age, emp_id, salary)
             employees.append(emp)
-            print(f"\n[+] Employee created: {name} | Age: {age} | " f"ID: {emp.get_employee_id()} | Salary: ${emp.get_salary():.2f}")
+            print(f"\n[+] Employee created: {name} | Age: {age} | " f"ID: {emp.get_employee_id()} | Salary: {emp.get_salary():.2f}")
 
         elif choice == "3":
             print("\n--- Create Manager ---")
@@ -153,7 +153,7 @@ def main():
             dept = input("Enter Department: ")
             mgr = Manager(name, age, emp_id, salary, dept)
             managers.append(mgr)
-            print(f"\n[+] Manager created: {name} | Age: {age} | " f"ID: {mgr.get_employee_id()} | Salary: ${mgr.get_salary():.2f} | " f"Department: {mgr.department}")
+            print(f"\n[+] Manager created: {name} | Age: {age} | " f"ID: {mgr.get_employee_id()} | Salary: {mgr.get_salary():.2f} | " f"Department: {mgr.department}")
 
         elif choice == "4":
             print("\n--- Create Developer ---")
@@ -164,7 +164,7 @@ def main():
             lang = input("Enter Programming Language: ")
             dev = Developer(name, age, emp_id, salary, lang)
             developers.append(dev)
-            print(f"\n[+] Developer created: {name} | Age: {age} | " f"ID: {dev.get_employee_id()} | Salary: ${dev.get_salary():.2f} | " f"Language: {dev.programming_language}")
+            print(f"\n[+] Developer created: {name} | Age: {age} | " f"ID: {dev.get_employee_id()} | Salary: {dev.get_salary():.2f} | " f"Language: {dev.programming_language}")
 
         elif choice == "5":
             print("\n+------------------------------------------------------+")
@@ -208,7 +208,7 @@ def main():
                     if upd_choice == "1":
                         new_salary = get_valid_float("Enter new Salary: ")
                         staff.set_salary(new_salary)
-                        print(f"\n[+] Salary updated to ${staff.get_salary():.2f}.")
+                        print(f"\n[+] Salary updated to {staff.get_salary():.2f}.")
                     elif upd_choice == "2":
                         new_id = input("Enter new Employee ID: ")
                         staff.set_employee_id(new_id)
