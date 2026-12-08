@@ -38,7 +38,7 @@ class Employee(Person):
     def display(self):
         super().display()
         print(f"|  Employee ID          : {str(self.__employee_id):<27}|")
-        print(f"|  Salary               : ${self.__salary:<26.2f}|")
+        print(f"|  Salary               : {self.__salary:<26.2f}|")
 
     def __del__(self):
         super().__del__()
@@ -64,17 +64,17 @@ class Developer(Employee):
         print(f"|  Programming Language : {self.programming_language:<27}|")
 
 
-def get_valid_int(prompt):
+def get_valid_int(person_age):
     while True:
-        val = input(prompt)
+        val = input(person_age)
         if val.isdigit():
             return int(val)
         print("[!] Please enter a valid positive whole number.")
 
 
-def get_valid_float(prompt):
+def get_valid_float(person_salary):
     while True:
-        val = input(prompt)
+        val = input(person_salary)
         if val.replace(".", "", 1).isdigit():
             return float(val)
         print("[!] Please enter a valid positive number.")
@@ -143,10 +143,7 @@ def main():
                 salary = get_valid_float("Enter Salary: ")
                 emp = Employee(name, age, emp_id, salary)
                 employees.append(emp)
-                print(
-                    f"\n[+] Employee created: {name} | Age: {age} | "
-                    f"ID: {emp.get_employee_id()} | Salary: ${emp.get_salary():.2f}"
-                )
+                print(f"\n[+] Employee created: {name} | Age: {age} | " f"ID: {emp.get_employee_id()} | Salary: ${emp.get_salary():.2f}")
 
             case "3":
                 print("\n--- Create Manager ---")
@@ -157,11 +154,7 @@ def main():
                 dept = input("Enter Department: ")
                 mgr = Manager(name, age, emp_id, salary, dept)
                 managers.append(mgr)
-                print(
-                    f"\n[+] Manager created: {name} | Age: {age} | "
-                    f"ID: {mgr.get_employee_id()} | Salary: ${mgr.get_salary():.2f} | "
-                    f"Department: {mgr.department}"
-                )
+                print(f"\n[+] Manager created: {name} | Age: {age} | " f"ID: {mgr.get_employee_id()} | Salary: ${mgr.get_salary():.2f} | " f"Department: {mgr.department}")
 
             case "4":
                 print("\n--- Create Developer ---")
@@ -172,11 +165,7 @@ def main():
                 lang = input("Enter Programming Language: ")
                 dev = Developer(name, age, emp_id, salary, lang)
                 developers.append(dev)
-                print(
-                    f"\n[+] Developer created: {name} | Age: {age} | "
-                    f"ID: {dev.get_employee_id()} | Salary: ${dev.get_salary():.2f} | "
-                    f"Language: {dev.programming_language}"
-                )
+                print(f"\n[+] Developer created: {name} | Age: {age} | " f"ID: {dev.get_employee_id()} | Salary: ${dev.get_salary():.2f} | " f"Language: {dev.programming_language}")
 
             case "5":
                 print("\n+------------------------------------------------------+")
