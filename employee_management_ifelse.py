@@ -112,7 +112,7 @@ def print_records(title, records):
     for item in records:
         item.display()
         print("+------------------------------------------------------+")
-
+        
 
 def main():
     persons = []
